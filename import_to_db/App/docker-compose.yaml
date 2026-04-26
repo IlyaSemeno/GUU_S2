@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "0.0.0.0:8000:8000"
+    restart: unless-stopped
+    environment:
+      AUTO_CREATE_TABLES: "true"
+      PYTHONUNBUFFERED: "1"
+    networks:
+      - app-network
+    volumes:
+      - app-data:/app
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  app-data:
